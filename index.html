@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="CV Builder — create, customize, save and print professional CVs.">
+<title>CV Builder</title>
+<link rel="icon" href="images/favicon.png"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+<a class="brand"><img src="images/logo.png" alt="CV Builder"></a>
+<nav><button class="nav active" data-view="builder">Builder</button><button class="nav" data-view="templates">Templates</button><button class="nav" data-view="tips">CV Tips</button></nav>
+<div class="actions"><button id="newBtn" class="ghost">New</button><button id="saveBtn" class="ghost">Save</button><button id="shareBtn" class="ghost">Share</button><button id="wordBtn" class="ghost">Word</button><button id="pdfBtn" class="primary">PDF</button></div>
+</div></header>
+
+<main>
+<section id="builderView" class="view active">
+<div class="heading"><div><span class="eyebrow">PROFESSIONAL CV BUILDER</span><h1>Create a CV that gets noticed.</h1><p>Build your CV, choose from 20 designs and export it from your browser.</p></div>
+<div class="template-control"><label>Template</label><select id="templateSelect"></select></div></div>
+<div class="layout">
+<section class="editor">
+<div class="progress-card"><div><b>CV completion</b><span id="progressText">0%</span></div><div class="progress"><i id="progressBar"></i></div></div>
+
+<details class="card" open><summary><img src="images/icons/personal.png"><span><b>Personal Information</b><small>Contact and professional profile</small></span></summary>
+<div class="grid">
+<label>Full name<input id="name" placeholder="Your full name"></label><label>Professional title<input id="title" placeholder="e.g. Software Developer"></label>
+<label>Email<input id="email" placeholder="you@example.com"></label><label>Phone<input id="phone" placeholder="+234 800 000 0000"></label>
+<label>Location<input id="location" placeholder="City, Country"></label><label>Website / LinkedIn<input id="website" placeholder="linkedin.com/in/yourname"></label>
+<label>Professional summary<textarea id="summary" rows="5" placeholder="Write a powerful 2–4 sentence summary..."></textarea></label>
+</div></details>
+
+<details class="card" open><summary><img src="images/icons/experience.png"><span><b>Work Experience</b><small>Jobs, responsibilities and achievements</small></span></summary><div id="experienceList"></div><button class="add" data-add="experience">+ Add experience</button></details>
+<details class="card" open><summary><img src="images/icons/education.png"><span><b>Education</b><small>Schools, degrees and qualifications</small></span></summary><div id="educationList"></div><button class="add" data-add="education">+ Add education</button></details>
+<details class="card" open><summary><img src="images/icons/skills.png"><span><b>Skills</b><small>Technical and soft skills</small></span></summary><div class="skill-input"><input id="skillInput" placeholder="Type a skill and press Enter"><button id="addSkill" class="primary">Add</button></div><div id="skills" class="tags"></div></details>
+<details class="card"><summary><img src="images/icons/projects.png"><span><b>Projects</b><small>Portfolio and important work</small></span></summary><div id="projectList"></div><button class="add" data-add="project">+ Add project</button></details>
+<details class="card"><summary><img src="images/icons/certifications.png"><span><b>Certifications</b><small>Professional qualifications</small></span></summary><div id="certList"></div><button class="add" data-add="cert">+ Add certification</button></details>
+<details class="card"><summary><img src="images/icons/languages.png"><span><b>Languages</b><small>Language proficiency</small></span></summary><div id="languageList"></div><button class="add" data-add="language">+ Add language</button></details>
+<details class="card"><summary><img src="images/icons/download.png"><span><b>Additional Sections</b><small>Interests, awards, references and custom content</small></span></summary>
+<div class="grid">
+<label>Interests<textarea id="interests" rows="3" placeholder="Photography, football, volunteering..."></textarea></label>
+<label>Awards<textarea id="awards" rows="3" placeholder="Awards and achievements..."></textarea></label>
+<label>References<textarea id="references" rows="3" placeholder="Available on request, or add professional references..."></textarea></label>
+<label>Custom section<textarea id="custom" rows="3" placeholder="Any additional information..."></textarea></label>
+</div></details>
+</section>
+
+<aside class="preview"><div class="preview-head"><b>Live preview</b><div class="preview-actions"><button id="previewWord" class="mini">Word</button><button id="previewPdf" class="mini">PDF</button><button id="previewShare" class="mini">Share</button></div></div><div class="paper-wrap"><article id="paper" class="paper"></article></div></aside>
+</div>
+</section>
+
+<section id="templatesView" class="view">
+<div class="heading"><div><span class="eyebrow">20 PROFESSIONAL DESIGNS</span><h1>Choose your template.</h1><p>Click any template to instantly apply it to your CV.</p></div></div>
+<div class="template-toolbar"><input id="templateSearch" placeholder="Search templates..."><div id="templateCount"></div></div>
+<div id="templateGrid" class="templates"></div>
+</section>
+
+<section id="tipsView" class="view"><div class="heading"><div><span class="eyebrow">CV TIPS</span><h1>Make your CV stronger.</h1><p>Practical guidance for better applications.</p></div></div>
+<div class="tips"><article><b>01</b><h3>Target the job</h3><p>Adjust your summary and skills to match the position.</p></article><article><b>02</b><h3>Show achievements</h3><p>Use numbers and outcomes instead of only listing duties.</p></article><article><b>03</b><h3>Keep it readable</h3><p>Use clear sections, good spacing and a professional template.</p></article><article><b>04</b><h3>Proofread</h3><p>Check names, dates, email, phone number and spelling.</p></article></div></section>
+</main><div id="sharePanel" class="share-panel" hidden>
+<div class="share-box"><button id="closeShare" class="close">×</button><h3>Share your CV</h3>
+<p>The link contains your CV data in the URL. No account or server is required.</p>
+<input id="shareUrl" readonly><div class="share-buttons"><button id="copyShare" class="primary">Copy link</button><button id="openShare" class="ghost">Open link</button></div>
+</div></div><div id="toast"></div>
+<script src="js/app.js"></script>
+</body></html>
